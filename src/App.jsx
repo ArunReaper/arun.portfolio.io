@@ -32,7 +32,9 @@ const NAV = [
   { id: 'contact', label: 'Connect' },
 ]
 
-const FORMSPARK_URL = 'https://submit-form.com/CARCkqSD'
+// Web3Forms access key: public by design, it only lets visitors send to your inbox.
+const WEB3FORMS_URL = 'https://api.web3forms.com/submit'
+const WEB3FORMS_KEY = 'a9e63a73-9583-4550-a237-3760126fcbf8'
 
 function useActiveSection() {
   const [active, setActive] = useState(NAV[0].id)
@@ -154,12 +156,19 @@ function ContactForm() {
     setSending(true)
     setStatus(null)
     try {
-      const res = await fetch(FORMSPARK_URL, {
+      const res = await fetch(WEB3FORMS_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ email, message }),
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: 'New message from your portfolio',
+          from_name: 'Portfolio contact form',
+          email,
+          message,
+        }),
       })
-      if (!res.ok) throw new Error('Failed')
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok || !data.success) throw new Error('Failed')
       setEmail('')
       setMessage('')
       setStatus('ok')
@@ -383,9 +392,9 @@ export default function App() {
 
         <Section id="contact" title="Connect">
           <p className="contact-blurb">
-            Open to exciting opportunities in fintech and banking — or a chat
-            about Core Java, Spring Boot, and backend systems that scale. Drop a
-            message.
+            Open to opportunities in Forward Deployed Engineering, applied AI and
+            enterprise software — or a chat about agentic AI, legacy
+            modernisation, or backend systems that scale. Drop a message.
           </p>
           <ContactForm />
         </Section>
