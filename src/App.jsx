@@ -213,7 +213,7 @@ export default function App() {
       <aside className="sidebar">
         <img src={profileImg} alt={profile.name} className="avatar" />
         <h1 className="name">{profile.name}</h1>
-        <p className="tagline">Senior Software Developer</p>
+        <p className="tagline">{profile.tagline}</p>
         <div className="contact">
           {profile.contact.map((c, i) => (
             <div key={i} className="contact-line">
@@ -349,6 +349,7 @@ export default function App() {
                     </a>
                   </div>
                   <h3 className="cert-title">{c.title}</h3>
+                  {c.date && <p className="language-meta">Issued: <strong>{c.date}</strong></p>}
                 </article>
               ))}
             </div>
@@ -367,9 +368,11 @@ export default function App() {
                     <span className="language-level badge">{l.level}</span>
                   </div>
                   <p className="language-provider">{l.provider}</p>
-                  <p className="language-meta">
-                    Test date: <strong>{l.testDate}</strong>
-                  </p>
+                  {l.testDate && (
+                    <p className="language-meta">
+                      Test date: <strong>{l.testDate}</strong>
+                    </p>
+                  )}
                 </div>
               ))}
             </div>
