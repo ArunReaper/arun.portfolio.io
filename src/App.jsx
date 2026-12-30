@@ -286,17 +286,30 @@ export default function App() {
               <article className="project" key={i}>
                 <div className="project-head">
                   <h3 className="project-title">{p.title}</h3>
-                  {p.github && (
-                    <a
-                      href={p.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`${p.title} on GitHub`}
-                      className="project-link"
-                    >
-                      <SocialIcon name="GitHub" />
-                    </a>
-                  )}
+                  <div className="project-links">
+                    {p.demo && (
+                      <a
+                        href={p.demo}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`Live demo of ${p.title}`}
+                        className="project-demo"
+                      >
+                        Live demo
+                      </a>
+                    )}
+                    {p.github && (
+                      <a
+                        href={p.github}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`${p.title} on GitHub`}
+                        className="project-link"
+                      >
+                        <SocialIcon name="GitHub" />
+                      </a>
+                    )}
+                  </div>
                 </div>
                 {p.description && <p className="project-desc">{p.description}</p>}
                 {p.bullets && (

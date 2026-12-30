@@ -81,6 +81,20 @@ export const experience = [
 
 export const projects = [
   {
+    title: 'Agentic Modernisation Workflow Builder',
+    github: 'https://github.com/ArunReaper/agentic-modernisation',
+    demo: 'https://arunreaper.github.io/arun.portfolio.io/workflow-demo/',
+    description:
+      'A visual tool that takes legacy JSP/Java applications through modernisation in 13 stages, from intent to deployment plan, with a separate Claude Code agent for each stage. The live demo uses simulated runs.',
+    bullets: [
+      'Built a drag-and-drop canvas where stages can be added, reordered, skipped and repeated, with custom agents and if/else branches.',
+      'Built a workflow engine that starts each agent with a fresh context, passes results on as files and streams progress live to the browser.',
+      'Extracts business rules into an Excel sheet for client sign-off and feeds the answers into the modernisation plan.',
+      'Designed code generation to run phase by phase, with a saved checkpoint and a named approval between phases.',
+    ],
+    stack: ['React 19', 'TypeScript', 'Node.js', 'Express 5', 'React Flow', 'Zustand', 'Vite', 'Claude Code'],
+  },
+  {
     title: 'AI-Powered Banking Operations Assistant',
     github: 'https://github.com/ArunReaper/ai-banking-operations-assistant',
     description:
