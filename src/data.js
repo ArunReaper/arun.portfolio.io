@@ -107,19 +107,6 @@ export const projects = [
     ],
     stack: ['Python', 'LangGraph', 'LangChain', 'OpenAI API', 'FastAPI', 'Streamlit', 'PostgreSQL', 'ChromaDB', 'RAG'],
   },
-  {
-    title: 'AI-Powered Legacy Application Modernisation',
-    github: 'https://github.com/ArunReaper/Employee_Managment_App/tree/modernization/employee-app',
-    description:
-      'An AI-assisted code modernisation project leveraging Claude Code\'s modernisation plugin to analyse, understand, and transform a legacy Java EE application built with JSP and Servlets into a modern Spring Boot and React architecture.',
-    bullets: [
-      'Leveraged Claude Code to analyse legacy codebases and understand existing application architecture and business logic.',
-      'Used AI-assisted modernisation workflows to transform legacy JSP and Servlet components into Spring Boot REST APIs and React components.',
-      'Accelerated legacy code migration while preserving existing business functionality and application workflows.',
-      'Explored AI-driven code analysis, transformation, and modernisation of legacy enterprise applications.',
-    ],
-    stack: ['Spring Boot', 'Java 21', 'Spring JDBC', 'PostgreSQL', 'React 18', 'Vite', 'React Router 6', 'Vitest', 'Maven'],
-  },
 ]
 
 export const skills = [
