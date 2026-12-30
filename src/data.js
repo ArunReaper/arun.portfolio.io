@@ -81,7 +81,7 @@ export const experience = [
 
 export const projects = [
   {
-    title: 'Agentic Modernisation Workflow Builder',
+    title: 'Agentic Modernisation Workflow',
     github: 'https://github.com/ArunReaper/agentic-modernisation',
     demo: 'https://arunreaper.github.io/arun.portfolio.io/workflow-demo/',
     description:
